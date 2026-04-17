@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rodrigo Pacheco Arquitetura | Projetos Residenciais e Comerciais</title>
+  <meta name="description" content="Projetos residenciais, interiores e comerciais com visualização 3D antes da obra. Atendimento online para todo o Brasil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIÁVEIS
+    ============================================================ */
+    :root {
+      --white:      #ffffff;
+      --off-white:  #f8f7f5;
+      --paper:      #f2efea;
+      --stone:      #e4dfd8;
+      --warm-mid:   #b8a99a;
+      --text-light: #9a8e84;
+      --text:       #3a3330;
+      --dark:       #181512;
+      --accent:     #8b6f5e;
+
+      --fd: 'Cormorant Garamond', serif;
+      --fb: 'DM Sans', sans-serif;
+
+      --mw: 1140px;
+      --gap: 96px;
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--fb);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       UTILITÁRIOS
+    ============================================================ */
+    .wrap {
+      width: 100%;
+      max-width: var(--mw);
+      margin-inline: auto;
+      padding-inline: 40px;
+    }
+
+    .label {
+      display: inline-block;
+      font-family: var(--fb);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .h2 {
+      font-family: var(--fd);
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--dark);
+    }
+    .h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+
+    .rule { width: 36px; height: 1px; background: var(--warm-mid); margin: 20px 0; }
+
+    /* ============================================================
+       BOTÕES
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-family: var(--fb);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.22s, transform 0.18s;
+    }
+
+    .btn-dark { background: var(--dark); color: var(--white); }
+    .btn-dark:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-wa:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+    .ico-wa { width: 17px; height: 17px; flex-shrink: 0; fill: #fff; }
+
+    /* ============================================================
+       NAV — transparente no topo, sólida ao rolar
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .nav.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--stone);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav__logo { display: flex; flex-direction: column; line-height: 1; }
+    .nav__logo-name {
+      font-family: var(--fd);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .nav__logo-sub {
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 3px;
+      transition: color 0.3s;
+    }
+    .nav.scrolled .nav__logo-name { color: var(--dark); }
+    .nav.scrolled .nav__logo-sub  { color: var(--text-light); }
+
+    .nav__links { display: flex; gap: 32px; align-items: center; }
+    .nav__links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      transition: color 0.2s;
+    }
+    .nav__links a:hover { color: #fff; }
+    .nav.scrolled .nav__links a { color: var(--text); }
+    .nav.scrolled .nav__links a:hover { color: var(--accent); }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #25d366;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.22s;
+    }
+    .nav__cta:hover { background: #1ebe5a; }
+
+    /* ============================================================
+       HERO — fullscreen com imagem de fundo
+    ============================================================ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      
+    }
+    
+    
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 10s ease;
+    }
+    .hero:hover .hero__bg { transform: scale(1.04); }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,8,6,0.4) 0%,
+        rgba(10,8,6,0.18) 40%,
+        rgba(10,8,6,0.72) 100%
+      );
+      z-index: 1;
+      
+    }
+
+    .hero__body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    /* Nome grande — mesmo estilo da referência */
+    .hero__name {
+      font-family: var(--fd);
+      font-size: clamp(48px, 9vw, 108px);
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .hero__tagline {
+      font-family: var(--fb);
+      font-size: clamp(10px, 1.1vw, 13px);
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 52px;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Estatísticas no rodapé do hero */
+    .hero__stats {
+      position: absolute;
+      bottom: 40px;
+      left: 0; right: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+    }
+    .hero__stat { text-align: center; }
+    .hero__stat-value {
+      font-family: var(--fd);
+      font-size: 28px;
+      font-weight: 400;
+      color: #fff;
+      display: block;
+      line-height: 1;
+    }
+    .hero__stat-label {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ============================================================
+       PROBLEMA
+    ============================================================ */
+    .pain {
+      background: var(--dark);
+      padding: var(--gap) 0;
+    }
+    .pain__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .pain__title {
+      font-family: var(--fd);
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--white);
+    }
+    .pain__title em { font-style: italic; color: var(--warm-mid); }
+
+    .pain__list { display: flex; flex-direction: column; gap: 14px; }
+    .pain__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 2px;
+    }
+    .pain__dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--warm-mid);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+    .pain__text {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.65;
+    }
+    .pain__cta {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .pain__note { font-size: 13px; color: rgba(255,255,255,0.28); }
+
+    /* ============================================================
+       PROCESSO
+    ============================================================ */
+    .process { padding: var(--gap) 0; background: var(--white); }
+    .process__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 32px;
+    }
+    .process__desc { font-size: 14px; color: var(--text-light); max-width: 320px; line-height: 1.8; }
+
+    .process__steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .process__steps::before {
+      content: '';
+      position: absolute;
+      top: 21px;
+      left: calc(10% + 10px);
+      right: calc(10% + 10px);
+      height: 1px;
+      background: var(--stone);
+    }
+    .process__step { padding: 0 12px; position: relative; }
+    .process__num {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--stone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fd);
+      font-size: 16px;
+      color: var(--accent);
+      margin-bottom: 18px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .process__step:hover .process__num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .process__step-title { font-family: var(--fd); font-size: 15px; font-weight: 500; color: var(--dark); margin-bottom: 6px; }
+    .process__step-text { font-size: 12px; color: var(--text-light); line-height: 1.65; }
+
+    /* ============================================================
+       VISUALIZAÇÃO 3D
+    ============================================================ */
+    .visual { padding: var(--gap) 0; background: var(--paper); }
+    .visual__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+
+    .visual__list { display: flex; flex-direction: column; gap: 22px; margin-top: 28px; }
+    .visual__item { display: flex; align-items: flex-start; gap: 14px; }
+    .visual__icon {
+      width: 36px; height: 36px;
+      background: var(--white);
+      border: 1px solid var(--stone);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .visual__icon svg { width: 15px; height: 15px; stroke: var(--accent); }
+    .visual__item-title { font-size: 13px; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+    .visual__item-text { font-size: 12px; color: var(--text-light); line-height: 1.65; }
+
+    .visual__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 210px 210px;
+      gap: 10px;
+    }
+    .visual__img { border-radius: 2px; overflow: hidden; background: var(--stone); }
+    .visual__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .visual__img:hover img { transform: scale(1.06); }
+    .visual__img--tall { grid-row: 1 / 3; }
+
+    /* ============================================================
+       SOBRE
+    ============================================================ */
+    .about { padding: var(--gap) 0; background: var(--white); }
+    .about__inner { display: grid; grid-template-columns: 400px 1fr; gap: 80px; align-items: start; }
+
+    .about__photo-wrap { position: relative; }
+    .about__photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 2px;
+      background: var(--stone);
+    }
+    .about__badge {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--dark);
+      color: var(--white);
+      padding: 22px;
+      border-radius: 2px;
+    }
+    .about__badge-num { font-family: var(--fd); font-size: 32px; font-weight: 400; display: block; line-height: 1; }
+    .about__badge-lbl { font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .about__content { padding-top: 8px; }
+    .about__name { font-family: var(--fd); font-size: clamp(22px, 2.5vw, 34px); font-weight: 400; color: var(--dark); margin-bottom: 4px; }
+    .about__role { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .about__text { font-size: 14px; color: var(--text-light); line-height: 1.85; margin-bottom: 24px; }
+
+    .about__items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .about__item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text); }
+    .about__item::before { content: ''; width: 16px; height: 1px; background: var(--accent); flex-shrink: 0; }
+
+    /* ============================================================
+       PORTFÓLIO
+    ============================================================ */
+    .portfolio { padding: var(--gap) 0; background: var(--paper); }
+    .portfolio__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      gap: 32px;
+    }
+
+    .portfolio__filters { display: flex; gap: 6px; }
+    .pf {
+      padding: 8px 18px;
+      font-family: var(--fb);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      background: transparent;
+      border: 1px solid var(--stone);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .pf:hover, .pf.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+    /* Grid — usa CSS grid normal; JS mostra/oculta os cards */
+    .portfolio__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .pcard {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--stone);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .pcard--tall { grid-row: span 2; }
+
+    .pcard__inner {
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      position: relative;
+    }
+    .pcard--tall .pcard__inner { aspect-ratio: auto; height: 100%; min-height: 420px; }
+
+    .pcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .pcard:hover img { transform: scale(1.05); }
+
+    .pcard__label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 18px 16px;
+      background: linear-gradient(to top, rgba(15,11,8,.8), transparent);
+      color: #fff;
+    }
+    .pcard__cat { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.48); margin-bottom: 4px; }
+    .pcard__name { font-family: var(--fd); font-size: 17px; font-weight: 400; }
+
+    .pcard__placeholder {
+      aspect-ratio: 1/1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: var(--white);
+      border: 1px dashed var(--warm-mid);
+      border-radius: 2px;
+      gap: 10px;
+    }
+    .pcard__placeholder svg { width: 28px; height: 28px; stroke: var(--warm-mid); }
+    .pcard__placeholder span { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm-mid); }
+
+    /* ============================================================
+       CTA FINAL
+    ============================================================ */
+    .cta { padding: var(--gap) 0; background: var(--white); }
+    .cta__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+
+    .cta__benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 32px; }
+    .cta__benefit { padding: 18px; background: var(--paper); border: 1px solid var(--stone); border-radius: 2px; }
+    .cta__benefit-title { font-family: var(--fd); font-size: 15px; font-weight: 500; color: var(--dark); margin-bottom: 4px; }
+    .cta__benefit-text { font-size: 12px; color: var(--text-light); line-height: 1.65; }
+
+    .cta__card {
+      background: var(--dark);
+      border-radius: 2px;
+      padding: 52px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .cta__card-title { font-family: var(--fd); font-size: clamp(22px, 2.8vw, 34px); font-weight: 300; line-height: 1.2; color: var(--white); }
+    .cta__card-title em { font-style: italic; color: var(--warm-mid); }
+    .cta__card-text { font-size: 13px; color: rgba(255,255,255,0.42); line-height: 1.8; }
+    .cta__card-note { font-size: 11px; color: rgba(255,255,255,0.22); letter-spacing: 0.08em; }
+
+    /* ============================================================
+       RODAPÉ
+    ============================================================ */
+    .footer { background: var(--off-white); border-top: 1px solid var(--stone); padding: 56px 0 32px; }
+    .footer__inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 56px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--stone);
+      margin-bottom: 28px;
+    }
+    .footer__brand-name { font-family: var(--fd); font-size: 20px; font-weight: 400; color: var(--dark); }
+    .footer__brand-sub { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
+    .footer__brand-desc { font-size: 13px; color: var(--text-light); line-height: 1.8; }
+
+    .footer__h { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dark); margin-bottom: 18px; }
+    .footer__item { margin-bottom: 14px; }
+    .footer__lbl { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-light); margin-bottom: 3px; }
+    .footer__val { font-size: 13px; color: var(--text); }
+    .footer__val a { transition: color 0.2s; }
+    .footer__val a:hover { color: var(--accent); }
+
+    .footer__links { display: flex; flex-direction: column; gap: 10px; }
+    .footer__links a { font-size: 13px; color: var(--text-light); transition: color 0.2s; }
+    .footer__links a:hover { color: var(--accent); }
+
+    .footer__bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer__copy { font-size: 11px; color: var(--text-light); }
+    .footer__socials { display: flex; gap: 16px; }
+    .footer__socials a { font-size: 11px; color: var(--text-light); letter-spacing: 0.1em; transition: color 0.2s; }
+    .footer__socials a:hover { color: var(--accent); }
+
+    /* ============================================================
+       BOTÃO FLUTUANTE WHATSAPP
+    ============================================================ */
+    .wa-float {
+      position: fixed;
+      bottom: 26px; right: 26px;
+      z-index: 300;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .wa-float:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+    .wa-float svg { width: 25px; height: 25px; fill: #fff; }
+
+    /* ============================================================
+       ANIMAÇÃO ENTRADA
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fu  { opacity: 0; animation: fadeUp 0.75s ease forwards; }
+    .d1  { animation-delay: 0.08s; }
+    .d2  { animation-delay: 0.26s; }
+    .d3  { animation-delay: 0.44s; }
+    .d4  { animation-delay: 0.60s; }
+
+    /* ============================================================
+       RESPONSIVO
+    ============================================================ */
+    @media (max-width: 1024px) {
+      :root { --gap: 72px; }
+      .pain__inner, .visual__inner, .about__inner, .cta__inner { grid-template-columns: 1fr; gap: 48px; }
+      .about__badge { right: 12px; bottom: -14px; }
+      .process__steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .process__steps::before { display: none; }
+      .portfolio__grid { grid-template-columns: 1fr 1fr; }
+      .footer__inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding-inline: 20px; }
+      :root { --gap: 56px; }
+      .nav__links { display: none; }
+      .hero__stats { gap: 28px; }
+      .process__steps { grid-template-columns: 1fr; }
+      .portfolio__grid { grid-template-columns: 1fr; }
+      .pcard--tall { grid-row: span 1; }
+      .pcard--tall .pcard__inner { min-height: auto; }
+      .cta__benefits { grid-template-columns: 1fr; }
+      .footer__inner { grid-template-columns: 1fr; gap: 36px; }
+      .footer__bottom { flex-direction: column; gap: 10px; }
+      .portfolio__top, .process__top { flex-direction: column; align-items: flex-start; }
+      .cta__card { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WHATSAPP FLUTUANTE -->
+  <a href="https://wa.me/5571900000000?text=Olá%20Rodrigo%2C%20quero%20saber%20mais%20sobre%20os%20projetos." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Fale pelo WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" role="navigation">
+    <div class="wrap">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo">
+          <span class="nav__logo-name">Rodrigo Pacheco</span>
+          <span class="nav__logo-sub">Arquitetura</span>
+        </a>
+        <ul class="nav__links">
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <a href="https://wa.me/5571900000000" target="_blank" rel="noopener noreferrer" class="nav__cta">
+          <svg class="ico-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar com o arquiteto
+        </a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- HERO — fullscreen -->
+  <section class="hero" aria-label="Hero">
+    <!--
+      INSTRUÇÃO: Substitua o src pela sua melhor foto de projeto ou fachada.
+      Dimensão ideal: 1800×1000px ou maior, horizontal.
+    -->
+    <img
+      class="hero__bg"
+      src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=85"
+      alt="Projeto residencial de alto padrão"
+      loading="eager"
+    />
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__body">
+      <h1 class="hero__name fu d1">Rodrigo Pacheco</h1>
+      <p class="hero__tagline fu d2">Arquitetura &nbsp;&nbsp;|&nbsp;&nbsp; Interiores &nbsp;&nbsp;|&nbsp;&nbsp; Projetos 3D</p>
+      <div class="hero__actions fu d3">
+        <a href="#projetos" class="btn btn-outline">Explorar projetos &nbsp;&rarr;</a>
+        <a href="https://wa.me/5571900000000?text=Olá%20Rodrigo%2C%20quero%20ver%20meu%20projeto%20antes%20de%20construir." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+          <svg class="ico-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar com o arquiteto
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__stats fu d4">
+      <div class="hero__stat">
+        <span class="hero__stat-value">500+</span>
+        <span class="hero__stat-label">Projetos realizados</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-value">10</span>
+        <span class="hero__stat-label">Anos de experiência</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-value">100%</span>
+        <span class="hero__stat-label">Online para o Brasil</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROBLEMA -->
+  <section class="pain" aria-label="Problemas sem projeto claro">
+    <div class="wrap">
+      <div class="pain__inner">
+        <div>
+          <span class="label" style="color:var(--warm-mid)">Sem projeto, o risco é seu</span>
+          <h2 class="pain__title">Obras sem planejamento<br><em>custam mais do que o previsto.</em></h2>
+        </div>
+        <ul class="pain__list">
+          <li class="pain__item"><span class="pain__dot" aria-hidden="true"></span><span class="pain__text">Mudanças durante a obra que aumentam custo e prazo</span></li>
+          <li class="pain__item"><span class="pain__dot" aria-hidden="true"></span><span class="pain__text">Ambientes mal aproveitados que não atendem sua rotina</span></li>
+          <li class="pain__item"><span class="pain__dot" aria-hidden="true"></span><span class="pain__text">Resultado final diferente do que você imaginou</span></li>
+          <li class="pain__item"><span class="pain__dot" aria-hidden="true"></span><span class="pain__text">Gastos imprevistos que um bom projeto teria evitado</span></li>
+        </ul>
+        <div class="pain__cta">
+          <a href="https://wa.me/5571900000000?text=Quero%20evitar%20erros%20na%20minha%20obra." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+            <svg class="ico-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quero um projeto com clareza
+          </a>
+          <span class="pain__note">Com projeto definido, você decide com segurança.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROCESSO -->
+  <section class="process" id="processo" aria-label="Como funciona">
+    <div class="wrap">
+      <div class="process__top">
+        <div>
+          <span class="label">Processo</span>
+          <h2 class="h2">Como funciona <em>o seu projeto</em></h2>
+        </div>
+        <p class="process__desc">Simples, direto. Você tem clareza total antes de qualquer execução.</p>
+      </div>
+      <ol class="process__steps">
+        <li class="process__step"><span class="process__num">1</span><h3 class="process__step-title">Primeiro contato</h3><p class="process__step-text">Você explica sua ideia — construção, reforma ou interiores.</p></li>
+        <li class="process__step"><span class="process__num">2</span><h3 class="process__step-title">Entendimento</h3><p class="process__step-text">Análise das suas necessidades, referências e estilo de vida.</p></li>
+        <li class="process__step"><span class="process__num">3</span><h3 class="process__step-title">Visita técnica</h3><p class="process__step-text">Se necessário, para garantir precisão e aproveitamento do espaço.</p></li>
+        <li class="process__step"><span class="process__num">4</span><h3 class="process__step-title">Proposta clara</h3><p class="process__step-text">Orçamento transparente, alinhado com o que você precisa.</p></li>
+        <li class="process__step"><span class="process__num">5</span><h3 class="process__step-title">Início do projeto</h3><p class="process__step-text">Desenvolvimento com acompanhamento em cada etapa.</p></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- VISUALIZAÇÃO 3D -->
+  <section class="visual" aria-label="Visualização 3D">
+    <div class="wrap">
+      <div class="visual__inner">
+        <div>
+          <span class="label">Veja antes de construir</span>
+          <h2 class="h2">Você acompanha<br><em>tudo de perto.</em></h2>
+          <div class="rule"></div>
+          <p style="font-size:14px;color:var(--text-light);line-height:1.8;max-width:340px;">Nada é feito no achismo. Cada decisão é tomada com base no que você vê e aprova.</p>
+          <div class="visual__list">
+            <div class="visual__item">
+              <div class="visual__icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg></div>
+              <div><p class="visual__item-title">Reuniões por videochamada</p><p class="visual__item-text">Acompanhe o projeto de qualquer lugar do Brasil.</p></div>
+            </div>
+            <div class="visual__item">
+              <div class="visual__icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg></div>
+              <div><p class="visual__item-title">Navegação em 3D</p><p class="visual__item-text">Veja cada ambiente como se estivesse dentro do espaço.</p></div>
+            </div>
+            <div class="visual__item">
+              <div class="visual__icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></div>
+              <div><p class="visual__item-title">Ajustes antes da obra</p><p class="visual__item-text">Muda o que precisar enquanto ainda está no projeto.</p></div>
+            </div>
+            <div class="visual__item">
+              <div class="visual__icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+              <div><p class="visual__item-title">Aprovação em cada etapa</p><p class="visual__item-text">Você avança só quando estiver satisfeito.</p></div>
+            </div>
+          </div>
+        </div>
+        <!-- Grid de renders — substitua pelas suas imagens reais -->
+        <div class="visual__grid">
+          <div class="visual__img visual__img--tall"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="Render 3D residencial" loading="lazy" /></div>
+          <div class="visual__img"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&q=80" alt="Render 3D interiores" loading="lazy" /></div>
+          <div class="visual__img"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=500&q=80" alt="Render 3D sala" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre" aria-label="Sobre o arquiteto">
+    <div class="wrap">
+      <div class="about__inner">
+        <div class="about__photo-wrap">
+          <!--
+            INSTRUÇÃO: Substitua pelo src pela foto real do Rodrigo.
+            Proporção ideal: 3:4 (vertical), 600×800px.
+          -->
+          <img class="about__photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80" alt="Rodrigo Pacheco, arquiteto" loading="lazy" />
+          <div class="about__badge">
+            <span class="about__badge-num">500+</span>
+            <span class="about__badge-lbl">Projetos entregues</span>
+          </div>
+        </div>
+        <div class="about__content">
+          <span class="label">O arquiteto</span>
+          <h2 class="about__name">Rodrigo Pacheco</h2>
+          <p class="about__role">Arquiteto e Urbanista</p>
+          <p class="about__text">Mais de 10 anos de experiência em projetos residenciais, interiores e comerciais. Aqui, você não precisa imaginar o resultado — você vê antes de qualquer obra começar.</p>
+          <ul class="about__items">
+            <li class="about__item">Mais de 500 projetos realizados</li>
+            <li class="about__item">Atendimento personalizado e próximo</li>
+            <li class="about__item">Acompanhamento do início ao fim</li>
+            <li class="about__item">Atendimento online para todo o Brasil</li>
+          </ul>
+          <a href="https://wa.me/5571900000000?text=Olá%20Rodrigo%2C%20quero%20conhecer%20o%20seu%20trabalho." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Conversar com o Rodrigo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PORTFÓLIO com filtros funcionais -->
+  <section class="portfolio" id="projetos" aria-label="Portfólio">
+    <div class="wrap">
+
+      <div class="portfolio__top">
+        <div>
+          <span class="label">Portfólio</span>
+          <h2 class="h2">Projetos com foco em<br><em>funcionalidade e estética.</em></h2>
+        </div>
+        <!--
+          data-filter nos botões deve corresponder ao data-cat nos cards.
+          Categorias disponíveis: todos | residencial | interiores | comercial
+        -->
+        <div class="portfolio__filters" role="group" aria-label="Filtrar projetos">
+          <button class="pf active" type="button" data-filter="todos">Todos</button>
+          <button class="pf" type="button" data-filter="residencial">Residenciais</button>
+          <button class="pf" type="button" data-filter="interiores">Interiores</button>
+          <button class="pf" type="button" data-filter="comercial">Comerciais</button>
+        </div>
+      </div>
+
+      <!--
+        INSTRUÇÃO: Para adicionar projetos, copie um <article class="pcard"> abaixo,
+        troque data-cat, a imagem, a categoria e o nome.
+      -->
+      <div class="portfolio__grid" id="pgrid">
+
+        <article class="pcard pcard--tall" data-cat="residencial">
+          <div class="pcard__inner">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Casa em condomínio" loading="lazy" />
+            <div class="pcard__label"><p class="pcard__cat">Residencial</p><p class="pcard__name">Casa em condomínio fechado</p></div>
+          </div>
+        </article>
+
+        <article class="pcard" data-cat="interiores">
+          <div class="pcard__inner">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80" alt="Sala integrada" loading="lazy" />
+            <div class="pcard__label"><p class="pcard__cat">Interiores</p><p class="pcard__name">Sala integrada com varanda</p></div>
+          </div>
+        </article>
+
+        <article class="pcard" data-cat="comercial">
+          <div class="pcard__inner">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80" alt="Escritório corporativo" loading="lazy" />
+            <div class="pcard__label"><p class="pcard__cat">Comercial</p><p class="pcard__name">Escritório corporativo</p></div>
+          </div>
+        </article>
+
+        <article class="pcard" data-cat="interiores">
+          <div class="pcard__inner">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Cozinha integrada" loading="lazy" />
+            <div class="pcard__label"><p class="pcard__cat">Interiores</p><p class="pcard__name">Cozinha integrada</p></div>
+          </div>
+        </article>
+
+        <!-- Placeholder para foto real -->
+        <article class="pcard" data-cat="residencial">
+          <div class="pcard__placeholder">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+            <span>Insira a foto<br>do projeto aqui</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA FINAL -->
+  <section class="cta" aria-label="Benefícios e chamada para ação">
+    <div class="wrap">
+      <div class="cta__inner">
+        <div>
+          <span class="label">O que você ganha</span>
+          <h2 class="h2">Seu projeto sem<br><em>surpresa no final.</em></h2>
+          <div class="rule"></div>
+          <p style="font-size:14px;color:var(--text-light);line-height:1.8;max-width:340px;">Com visualização realista, cada decisão é tomada com segurança antes da obra começar.</p>
+          <div class="cta__benefits">
+            <div class="cta__benefit"><h3 class="cta__benefit-title">Sem retrabalho</h3><p class="cta__benefit-text">O que foi aprovado é o que será construído.</p></div>
+            <div class="cta__benefit"><h3 class="cta__benefit-title">Economia real</h3><p class="cta__benefit-text">Mudanças no projeto custam menos que na obra.</p></div>
+            <div class="cta__benefit"><h3 class="cta__benefit-title">Decisão segura</h3><p class="cta__benefit-text">Você aprova cada detalhe antes de executar.</p></div>
+            <div class="cta__benefit"><h3 class="cta__benefit-title">Resultado claro</h3><p class="cta__benefit-text">Sabe exatamente como ficará — sem achismos.</p></div>
+          </div>
+        </div>
+        <div class="cta__card">
+          <div>
+            <span class="label" style="color:var(--warm-mid)">Próximo passo</span>
+            <h2 class="cta__card-title">Vamos tirar seu projeto<br><em>do papel.</em></h2>
+          </div>
+          <p class="cta__card-text">O primeiro contato é sem compromisso. Você explica a ideia, e a gente cuida do resto.</p>
+          <a href="https://wa.me/5571900000000?text=Olá%20Rodrigo%2C%20quero%20ver%20meu%20projeto%20antes%20de%20construir." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+            <svg class="ico-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quero ver meu projeto antes de construir
+          </a>
+          <p class="cta__card-note">Atendimento presencial e online para todo o Brasil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RODAPÉ -->
+  <footer class="footer" id="contato" aria-label="Contato">
+    <div class="wrap">
+      <div class="footer__inner">
+        <div>
+          <p class="footer__brand-name">Rodrigo Pacheco</p>
+          <p class="footer__brand-sub">Arquitetura</p>
+          <p class="footer__brand-desc">Projetos residenciais, interiores e comerciais com visualização 3D e acompanhamento próximo do início ao fim.</p>
+        </div>
+        <div>
+          <h3 class="footer__h">Contato</h3>
+          <div class="footer__item"><p class="footer__lbl">WhatsApp</p><p class="footer__val"><a href="https://wa.me/5571900000000" target="_blank" rel="noopener noreferrer">(71) 9 0000-0000</a></p></div>
+          <div class="footer__item"><p class="footer__lbl">E-mail</p><p class="footer__val"><a href="mailto:contato@rodrigopacheco.com">contato@rodrigopacheco.com</a></p></div>
+          <div class="footer__item"><p class="footer__lbl">Instagram</p><p class="footer__val"><a href="https://instagram.com/rodrigopacheco.arq" target="_blank" rel="noopener noreferrer">@rodrigopacheco.arq</a></p></div>
+        </div>
+        <div>
+          <h3 class="footer__h">Navegação</h3>
+          <nav class="footer__links">
+            <a href="#processo">Como funciona</a>
+            <a href="#sobre">Sobre o arquiteto</a>
+            <a href="#projetos">Projetos realizados</a>
+            <a href="https://wa.me/5571900000000" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2025 Rodrigo Pacheco Arquitetura. Todos os direitos reservados.</p>
+        <div class="footer__socials">
+          <a href="https://instagram.com/rodrigopacheco.arq" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://wa.me/5571900000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script>
+    // ── Nav: classe .scrolled ao rolar ──────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Portfólio: filtros com transição real ───────────────────
+    const filterBtns = document.querySelectorAll('.pf');
+    const cards      = document.querySelectorAll('#pgrid .pcard');
+
+    function applyFilter(cat) {
+      cards.forEach(card => {
+        const show = cat === 'todos' || card.dataset.cat === cat;
+
+        if (show) {
+          // Primeiro garante que está visível no DOM
+          card.style.display = '';
+          // Força reflow para a transição de opacidade funcionar
+          void card.offsetWidth;
+          card.style.opacity   = '1';
+          card.style.transform = 'scale(1)';
+          card.style.pointerEvents = '';
+        } else {
+          card.style.opacity   = '0';
+          card.style.transform = 'scale(0.96)';
+          card.style.pointerEvents = 'none';
+          // Remove do fluxo após a transição
+          setTimeout(() => {
+            if (card.style.opacity === '0') card.style.display = 'none';
+          }, 320);
+        }
+      });
+    }
+
+    // Aplica transição CSS nos cards
+    cards.forEach(card => {
+      card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter(btn.dataset.filter);
+      });
+    });
+  </script>
+
+</body>
+</html>
